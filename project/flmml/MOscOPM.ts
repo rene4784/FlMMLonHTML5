@@ -106,6 +106,8 @@ module flmml {
             this.m_fm.SetVolume(MOscOPM.s_comGain);
             this.setOpMask(15);
             this.setWaveNo(0);
+            this.m_frequency = 0;
+            this.setFrequency(440.0);
         }
 
         static boot(): void {
@@ -309,6 +311,10 @@ module flmml {
         }
 
         setFrequency(frequency: number): void {
+            if (!this.m_fm) {
+                super.setFrequency(frequency);
+                return;
+            }
             if (this.m_frequency === frequency) {
                 return;
             }

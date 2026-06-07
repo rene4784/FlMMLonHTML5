@@ -5138,6 +5138,8 @@ var flmml;
             this.m_fm.SetVolume(MOscOPM.s_comGain);
             this.setOpMask(15);
             this.setWaveNo(0);
+            this.m_frequency = 0;
+            this.setFrequency(440.0);
         }
         MOscOPM.boot = function () {
             if (this.s_init !== 0)
@@ -5315,6 +5317,10 @@ var flmml;
             this.m_fm.SetExpression(ex);
         };
         MOscOPM.prototype.setFrequency = function (frequency) {
+            if (!this.m_fm) {
+                _super.prototype.setFrequency.call(this, frequency);
+                return;
+            }
             if (this.m_frequency === frequency) {
                 return;
             }
